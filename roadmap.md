@@ -6,8 +6,11 @@ project: graphql-profile
 
 # GraphQL Profile — Roadmap
 
+## Rules
+- Claude does not write or edit any file in this codebase unless I explicitly ask for that specific change. "Let's start M<n>" means plan and explain, not implement. Ask first.
+
 ## Assumptions (confirm in Step 0.2)
-- DOMAIN = `learn.reboot01.com` (guessed from folder name `R01`; you'll verify)
+- DOMAIN = `learn.reboot01.com` ✅ confirmed in 0.2
 - Vanilla JS only: no frameworks, no chart libraries, no build step
 - Hosting decided in Step 5.2
 
@@ -61,8 +64,8 @@ Layers: **auth** (get/store/clear the token) → **api** (one function that send
 ## Milestones
 
 ### Milestone 0 — Setup & API exploration (Day 1, ~1.5h)
-- [ ] Step 0.1 — Project skeleton + local static server *(deps: none)*
-- [ ] Step 0.2 — Explore the API by hand: signin with curl, decode the JWT, run queries in GraphiQL, note the real data shape (XP, audits, paths) *(deps: none)*
+- [x] Step 0.1 — Project skeleton + local static server *(deps: none)* — first served page happens in Step 1.1
+- [x] Step 0.2 — Explore the API by hand: signin with curl, decode the JWT, run queries in GraphiQL, note the real data shape (XP, audits, paths) *(deps: none)*
 
 **By the end you should be able to explain:** why ES modules need an HTTP server; what's inside a JWT (header.payload.signature) and why decoding ≠ verifying; how GraphQL differs from REST (one endpoint, the client picks fields).
 
@@ -112,7 +115,27 @@ Layers: **auth** (get/store/clear the token) → **api** (one function that send
 - No credentials are ever in the repo; the user types them at runtime.
 
 ## Future Impact flags
-- ⚠️ (0.2) DOMAIN is a guess. Keep it in one constant in `config.js` so a wrong guess costs one line.
+- ✅ (0.2) DOMAIN confirmed. Still keep it in one constant in `config.js`.
 - ⚠️ (5.2) GitHub Pages serves from `/<repo-name>/`, so every path must be relative (`./js/main.js`, not `/js/main.js`). Write them that way from the start.
 
 ## Log
+
+### 2026-12-03 — Milestone 0
+**Done:** Milestone 0 complete. Full API notes in `API.md`.
+
+**Findings**
+- Signin: `POST /api/auth/signin` with Basic auth → JWT as a quoted string. GraphiQL: `https://learn.reboot01.com/graphiql/`.
+- JWT: user id in `sub` (string) and `x-hasura-user-id`; lifetime 24h.
+- XP = `transaction` where `type="xp"` and `event.path="/bahrain/bh-module"` → 610,275, matches the profile. No hard-coded eventId needed.
+- Row permissions differ per table: `transaction`/`user` are filtered to me, `event_user` is not → always filter by `userId` (`query ($userId: Int!)`).
+- Transaction types: xp, up, down, level, 16× skill_*. Official 01 docs are outdated; trust GraphiQL's Docs panel.
+- `user.auditRatio` exists (= totalUp / totalDown); use it directly.
+
+**Decisions**
+- XP query uses the `event.path` filter (generic across cohorts).
+- `event_user` + `$userId` is the "variables" example for Step 2.2.
+- Graph 2 (Step 4.3) candidate: skills chart from `skill_*`.
+
+**Concepts learned:** JWT decode ≠ verify; Basic vs Bearer; GraphQL vs REST; where/order_by/_aggregate; aliases; variables; nested relations; introspection; Hasura row permissions; HTTP 200 + `errors[]`.
+
+**Next session:** start M1. In Step 1.1, first serve `index.html` with `python3 -m http.server` (module script, relative `./js/main.js`). Check `level`/`skill_*` amounts before M3.
