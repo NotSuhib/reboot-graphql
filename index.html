@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GraphQL Profile</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <main>
+      <section id="login-view">
+        <h1>Sign in</h1>
+        <form id="login-form">
+          <label for="identifier">Username or email</label>
+          <input
+            id="identifier"
+            name="identifier"
+            autocomplete="username"
+            required
+          />
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+
+          <button type="submit">Sign in</button>
+          <p id="login-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="profile-view" hidden>
+        <p id="welcome"></p>
+        <button id="logout" type="button">Log out</button>
+      </section>
+    </main>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
