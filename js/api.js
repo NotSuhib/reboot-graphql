@@ -20,16 +20,18 @@ export async function gql(query, variables = {}) {
     throw new Error("Network error, check your connnection and try again");
   }
 
+  // catch real http failuer such 500 or 404 codes
   if (!res.ok) {
     throw new Error(`Request faild - http ${res.status}`);
   }
 
   const body = await res.json();
 
+  // optional changing meaning that they do not crach when the field is missing
   if (body.errors?.length) {
     const err = body.errors[0];
     // hasura return bad or expired token as graphql error with status 200
-    if (err.extenstions?.code === "invalid-jwt") {
+    if (err.extensions?.code === "invalid-jwt") {
       logout();
       throw new Error("session expired. please try again later");
     }

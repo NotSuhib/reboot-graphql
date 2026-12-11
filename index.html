@@ -34,8 +34,31 @@
       </section>
 
       <section id="profile-view" hidden>
-        <p id="welcome"></p>
-        <button id="logout" type="button">Log out</button>
+        <header>
+          <h1 id="welcome">Profile</h1>
+          <p id="user-id"></p>
+          <button id="logout" type="button">Log out</button>
+        </header>
+
+        <p id="status" role="status"></p>
+
+        <div id="profile-data" hidden>
+          <section aria-labelledby="xp-title">
+            <h2 id="xp-title">Total XP</h2>
+            <p id="total-xp"></p>
+          </section>
+
+          <section aria-labelledby="audit-title">
+            <h2 id="audit-title">Audit ratio</h2>
+            <p id="audit-ratio"></p>
+            <p id="audit-detail"></p>
+          </section>
+
+          <section aria-labelledby="recent-title">
+            <h2 id="recent-title">Recent projects</h2>
+            <ul id="recent-projects"></ul>
+          </section>
+        </div>
       </section>
     </main>
     <script type="module" src="./js/main.js"></script>

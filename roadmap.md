@@ -83,16 +83,16 @@ Layers: **auth** (get/store/clear the token) → **api** (one function that send
 
 ### Milestone 2 — GraphQL data layer (Day 2–3, ~5h)
 
-- [ ] Step 2.1 — `gql(query, variables)`: one request function, HTTP errors vs GraphQL `errors[]`, expired token → logout _(deps: 1.3)_
-- [ ] Step 2.2 — Write the queries: normal, nested and with arguments/variables (all three are required) _(deps: 2.1, 0.2)_
-- [ ] Step 2.3 — `transform.js` pure functions + `node --test` checks _(deps: 2.2)_
+- [x] Step 2.1 — `gql(query, variables)`: one request function, HTTP errors vs GraphQL `errors[]`, expired token → logout _(deps: 1.3)_
+- [x] Step 2.2 — Write the queries: normal, nested and with arguments/variables (all three are required) _(deps: 2.1, 0.2)_
+- [x] Step 2.3 — `transform.js` pure functions + `node --test` checks _(deps: 2.2)_
 
 **By the end you should be able to explain:** query vs variables; Hasura `where`/`order_by`/`_aggregate`; nested selection = relationship joins; why HTTP 200 can still contain errors; why pure functions are easy to test.
 
 ### Milestone 3 — Profile UI (Day 3, ~4h)
 
-- [ ] Step 3.1 — Info sections: identity, total XP, audit ratio, plus one more (recent projects/skills) _(deps: 2.3)_
-- [ ] Step 3.2 — Loading, empty and error states; safe rendering (`textContent`, not `innerHTML`) _(deps: 3.1)_
+- [x] Step 3.1 — Info sections: identity, total XP, audit ratio, plus one more (recent projects/skills) _(deps: 2.3)_
+- [x] Step 3.2 — Loading, empty and error states; safe rendering (`textContent`, not `innerHTML`) _(deps: 3.1)_
 
 **By the end you should be able to explain:** DOM creation vs innerHTML and the XSS risk; parallel requests with `Promise.all`; the four UI states (loading/empty/error/success).
 
@@ -195,3 +195,16 @@ Layers: **auth** (get/store/clear the token) → **api** (one function that send
 - Milestone 1 not committed yet.
 
 **Next session:** start M2, Step 2.1 `gql(query, variables)`: add `GRAPHQL_URL` to `config.js`, send `Authorization: Bearer <token>`, separate HTTP errors from GraphQL `errors[]`, and log out on an expired/rejected token.
+
+### 2026-12-11 — Milestones 2 & 3
+
+**Done:** M2 (Steps 2.1–2.3) and M3 (Steps 3.1–3.2). Profile shows login, user id, total XP (610,275, matches the platform), audit ratio and recent projects.
+
+- `js/api.js`: `gql(query, variables)` separates network errors, HTTP errors and GraphQL `errors[]` (HTTP 200); `invalid-jwt` → logout.
+- `js/config.js`: `GRAPHQL_URL`, `EVENT_PATH`.
+- `js/queries.js`: `USER_QUERY` (normal), `XP_QUERY` (variables `$userId`/`$eventPath`, `where` + `order_by` arguments, nested `object { name type }`).
+- `js/transform.js` + `tests/transform.test.js`: `totalXP`, `cumulativeXP`, `xpByProject`, `recentProjects`; `node --test` 4/4 pass.
+- `index.html` + `js/main.js`: profile sections, both queries via `Promise.all`, loading/error/empty states in `#status` (`role="status"`), rendering with `textContent` only; rejected token sends the user back to the login form.
+- Bugs hit: `reduce` used where `map` was needed (and `total` undeclared); `extenstions` typo silently disabled logout; `getUserID` passed without `()` so `userId` was dropped from the variables.
+
+**Next session:** start M4, Step 4.1 SVG fundamentals.
