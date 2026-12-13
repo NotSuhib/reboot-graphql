@@ -26,6 +26,13 @@ function label(text, attrs) {
   return t;
 }
 
+// svg <title>: the browser shows it as a tooltip on hover
+function tip(text) {
+  const t = el("title");
+  t.textContent = text;
+  return t;
+}
+
 // cumulative xp as a line with the area under it, points = cumulativeXP(rows)
 export function xpOverTime(points) {
   const W = 600,
@@ -49,7 +56,12 @@ export function xpOverTime(points) {
   const fmt = (d) =>
     d.toLocaleDateString(undefined, { month: "short", year: "numeric" });
 
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+  const svg = el("svg", {
+    viewBox: `0 0 ${W} ${H}`,
+    width: "100%",
+    role: "img",
+    "aria-label": `XP grew to ${max.toLocaleString()} between ${fmt(first)} and ${fmt(last)}`,
+  });
   svg.append(
     el("path", { d: area, fill: "steelblue", "fill-opacity": 0.2 }),
     el("path", {
@@ -80,6 +92,11 @@ export function xpOverTime(points) {
     label(fmt(first), { x: LEFT, y: H - 8 }),
     label(fmt(last), { x: W - RIGHT, y: H - 8, "text-anchor": "end" }),
   );
+  for (const p of points) {
+    const dot = el("circle", { cx: x(p.date), cy: y(p.total), r: 3, fill: "steelblue" });
+    dot.append(tip(`${p.date.toLocaleDateString()}: ${p.total.toLocaleString()} XP`));
+    svg.append(dot);
+  }
   return svg;
 }
 
@@ -97,7 +114,9 @@ export function xpByProjectBars(items, n = 10) {
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
   top.forEach((p, i) => {
     const mid = i * ROW + ROW / 2;
-    svg.append(
+    const row = el("g");
+    row.append(
+      tip(`${p.name}: ${p.xp.toLocaleString()} XP`),
       label(short(p.name), {
         x: LEFT - 8,
         y: mid,
@@ -117,6 +136,7 @@ export function xpByProjectBars(items, n = 10) {
         "dominant-baseline": "middle",
       }),
     );
+    svg.append(row);
   });
   return svg;
 }
