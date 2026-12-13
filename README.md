@@ -32,9 +32,6 @@ graphql/
 │   ├── transform.js      # pure data shaping (total XP, cumulative XP, XP by project)
 │   ├── charts.js         # SVG helpers, scale function, the two charts
 │   └── main.js           # entry point: wires the form, views and rendering
-├── tests/
-│   ├── transform.test.js
-│   └── charts.test.js
 ├── API.md                # API notes: endpoints, JWT, verified queries
 └── roadmap.md            # learning roadmap and log
 ```
@@ -56,25 +53,6 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
-
-## Tests
-
-The pure logic (data shaping and the chart scale) has unit tests, with Node as a dev-only tool:
-
-```sh
-node --test
-```
-
-### Manual checklist (run before every deploy)
-
-- [ ] Sign in with username
-- [ ] Sign in with email
-- [ ] Wrong password shows an error
-- [ ] Log out returns to the login page
-- [ ] Refresh while logged in stays on the profile
-- [ ] Garbage or expired token in `localStorage` returns to the login page
-- [ ] Both charts render; tooltips appear on hover
-- [ ] Phone width (about 375px): cards stack, charts scroll sideways
 
 ## Deployment
 
