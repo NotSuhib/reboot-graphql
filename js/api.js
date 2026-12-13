@@ -25,7 +25,12 @@ export async function gql(query, variables = {}) {
     throw new Error(`Request faild - http ${res.status}`);
   }
 
-  const body = await res.json();
+  let body;
+  try {
+    body = await res.json();
+  } catch {
+    throw new Error("Unexpected response from the server, try again later");
+  }
 
   // optional changing meaning that they do not crach when the field is missing
   if (body.errors?.length) {

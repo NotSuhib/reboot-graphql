@@ -2,7 +2,13 @@ import { signin, saveToken, getToken, getUserID, logout } from "./auth.js";
 import { gql } from "./api.js";
 import { USER_QUERY, XP_QUERY } from "./queries.js";
 import { EVENT_PATH } from "./config.js";
-import { totalXP, recentProjects } from "./transform.js";
+import {
+  totalXP,
+  recentProjects,
+  cumulativeXP,
+  xpByProject,
+} from "./transform.js";
+import { xpOverTime, xpByProjectBars } from "./charts.js";
 
 const form = document.getElementById("login-form");
 const errorBox = document.getElementById("login-error");
@@ -59,6 +65,13 @@ function renderProfile(user, rows) {
     return li;
   });
   document.getElementById("recent-projects").replaceChildren(...items);
+  const empty = "No XP yet!";
+  document
+    .getElementById("xp-chart")
+    .replaceChildren(rows.length ? xpOverTime(cumulativeXP(rows)) : empty);
+  document
+    .getElementById("project-chart")
+    .replaceChildren(rows.length ? xpByProjectBars(xpByProject(rows)) : empty);
 }
 // submit handler
 form.addEventListener("submit", async (event) => {
