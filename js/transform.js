@@ -31,3 +31,14 @@ export function recentProjects(rows, n = 5) {
   }
   return names;
 }
+
+// bytes as the platform shows them
+export function formatBytes(n) {
+  const units = ["B", "kB", "MB", "GB"];
+  let i = 0;
+  while (n >= 999.995 && i < units.length - 1) {
+    n /= 1000;
+    i++;
+  }
+  return `${Number(n.toFixed(2))} ${units[i]}`;
+}

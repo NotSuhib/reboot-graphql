@@ -7,6 +7,7 @@ import {
   recentProjects,
   cumulativeXP,
   xpByProject,
+  formatBytes,
 } from "./transform.js";
 import { xpOverTime, xpByProjectBars } from "./charts.js";
 
@@ -50,14 +51,14 @@ async function loadProfile() {
 
 function renderProfile(user, rows) {
   document.getElementById("welcome").textContent = user.login;
-  document.getElementById("user-id").textContent = `User #${user.id}`;
+  //document.getElementById("user-id").textContent = `User #${user.id}`;
   document.getElementById("total-xp").textContent =
     `${totalXP(rows).toLocaleString()} XP`;
   document.getElementById("audit-ratio").textContent = (
     user.auditRatio ?? 0
   ).toFixed(1);
   document.getElementById("audit-detail").textContent =
-    `Done ${user.totalUp.toLocaleString()} · Received ${user.totalDown.toLocaleString()}`;
+    `Done ${formatBytes(user.totalUp)} · Received ${formatBytes(user.totalDown)}`;
   const names = recentProjects(rows);
   const items = (names.length ? names : ["No projects yet"]).map((name) => {
     const li = document.createElement("li");

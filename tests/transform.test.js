@@ -5,6 +5,7 @@ import {
   cumulativeXP,
   xpByProject,
   recentProjects,
+  formatBytes,
 } from "../js/transform.js";
 
 // fake rows shaped like XP_QUERY's result
@@ -36,4 +37,12 @@ test("xpByProject groups and sorts biggest first", () => {
 test("recentProjects is newest first with no duplicates", () => {
   assert.deepEqual(recentProjects(rows), ["a", "b"]);
   assert.deepEqual(recentProjects(rows, 1), ["a"]);
+});
+
+test("formatBytes uses 1000-based units like the platform", () => {
+  assert.equal(formatBytes(0), "0 B");
+  assert.equal(formatBytes(500), "500 B");
+  assert.equal(formatBytes(45600), "45.6 kB");
+  assert.equal(formatBytes(1234567), "1.23 MB");
+  assert.equal(formatBytes(999999), "1 MB"); // not "1000 kB"
 });
