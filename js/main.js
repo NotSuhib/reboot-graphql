@@ -51,7 +51,7 @@ async function loadProfile() {
 
 function renderProfile(user, rows) {
   document.getElementById("welcome").textContent = user.login;
-  //document.getElementById("user-id").textContent = `User #${user.id}`;
+  document.getElementById("user-id").textContent = `User #${user.id}`;
   document.getElementById("total-xp").textContent =
     `${totalXP(rows).toLocaleString()} XP`;
   document.getElementById("audit-ratio").textContent = (
