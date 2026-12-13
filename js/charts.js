@@ -63,19 +63,14 @@ export function xpOverTime(points) {
     "aria-label": `XP grew to ${max.toLocaleString()} between ${fmt(first)} and ${fmt(last)}`,
   });
   svg.append(
-    el("path", { d: area, fill: "steelblue", "fill-opacity": 0.2 }),
-    el("path", {
-      d: line,
-      fill: "none",
-      stroke: "steelblue",
-      "stroke-width": 2,
-    }),
+    el("path", { d: area, class: "area" }),
+    el("path", { d: line, class: "line" }),
     el("line", {
       x1: LEFT,
       y1: H - BOTTOM,
       x2: W - RIGHT,
       y2: H - BOTTOM,
-      stroke: "gray",
+      class: "axis",
     }),
     label(max.toLocaleString(), {
       x: LEFT - 8,
@@ -93,7 +88,7 @@ export function xpOverTime(points) {
     label(fmt(last), { x: W - RIGHT, y: H - 8, "text-anchor": "end" }),
   );
   for (const p of points) {
-    const dot = el("circle", { cx: x(p.date), cy: y(p.total), r: 3, fill: "steelblue" });
+    const dot = el("circle", { cx: x(p.date), cy: y(p.total), r: 3, class: "dot" });
     dot.append(tip(`${p.date.toLocaleDateString()}: ${p.total.toLocaleString()} XP`));
     svg.append(dot);
   }
@@ -128,7 +123,7 @@ export function xpByProjectBars(items, n = 10) {
         y: mid - 10,
         width: Math.max(0, x(p.xp) - LEFT),
         height: 20,
-        fill: "steelblue",
+        class: "bar",
       }),
       label(p.xp.toLocaleString(), {
         x: x(p.xp) + 6,
