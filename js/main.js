@@ -29,6 +29,7 @@ function showView() {
 async function loadProfile() {
   profileData.hidden = true;
   statusBox.textContent = "Loading your Profile...";
+  statusBox.classList.add("loading");
 
   try {
     const [userData, xpData] = await Promise.all([
@@ -46,6 +47,8 @@ async function loadProfile() {
       showView();
       errorBox.textContent = err.message;
     }
+  } finally {
+    statusBox.classList.remove("loading");
   }
 }
 

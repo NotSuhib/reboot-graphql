@@ -47,7 +47,15 @@ button:disabled { opacity: 0.5; cursor: wait; }
 #logout { margin-left: auto; }
 
 #profile-data { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-#profile-data > section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+#profile-data > section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+#profile-data > section:hover {
+  transform: translateY(-4px);
+  border-color: var(--bar);
+  box-shadow: 0 8px 24px rgb(255 255 255 / 0.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  #profile-data > section:hover { transform: none; }
+}
 #profile-data h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
 #total-xp, #audit-ratio { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #recent-projects { margin: 0; padding-left: 1.2em; }
@@ -63,6 +71,26 @@ figcaption { font-weight: 600; margin-bottom: 8px; }
 .area { fill: var(--area); }
 .line { fill: none; stroke: var(--text); stroke-width: 2; }
 .axis { stroke: var(--axis); }
-.dot { fill: var(--text); }
+/* transparent stroke widens the hover target of the 3px dots */
+.dot { fill: var(--text); stroke: transparent; stroke-width: 8; transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease; }
+.dot:hover { transform: scale(2); }
+@media (prefers-reduced-motion: reduce) { .dot { transition: none; } }
 .bar { fill: var(--bar); }
 g:hover .bar { fill: var(--text); }
+
+#status.loading::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5em;
+  vertical-align: -0.15em;
+  border: 2px solid var(--border);
+  border-top-color: var(--text);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #status.loading::before { animation-duration: 3s; }
+}
